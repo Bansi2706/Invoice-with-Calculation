@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice with Calculation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1 class="title">Invoice with Calculation</h1>
+
+  <div class="container">
+
+    <!-- Invoice Input Section -->
+    <div class="section">
+      <h2>Invoice</h2>
+      <label>Customer :</label>
+      <input type="text" id="customer" placeholder="Enter customer Name" /><br />
+      <label>Address :</label>
+      <input type="text" id="address" placeholder="Full Address" /><br />
+      <label>City :</label>
+      <input type="text" id="city" placeholder="City Name" /><br />
+      <label>Invoice No.</label>
+      <input type="text" id="invNo" value="1001" /><br />
+      <label>Invoice Date :</label>
+      <input type="date" id="InvDate" /><br />
+
+      <table id="itemsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Particular</th>
+            <th>Qty</th>
+            <th>Rate</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <button class="btn btn-add" id="addBtn">+ Add Item</button>
+      <button class="btn btn-print" onclick="window.print()">Print</button>
+
+      <div class="totals">
+        <div>Subtotal: <span id="subtotal">0</span></div>
+        <div>GST (5%): <span id="gst">0</span></div>
+        <div><strong>Net Amount: <span id="netamt">0</span></strong></div>
+      </div>
+    </div>
+
+    <!-- Invoice Preview Section -->
+    <div class="section">
+      <h2>Invoice Preview</h2>
+
+      <div class="sec-pre">
+        <p id="Pcustomer"><strong>Customer :</strong></p>
+        <p id="Paddress"><strong>Address :</strong></p>
+        <p id="Pcity"><strong>City :</strong></p>
+        <p id="PInvNo"><strong>Invoice No. :</strong></p>
+        <p id="PInvDate"><strong>Invoice Date :</strong></p>
+      </div>
+
+      <table id="PreviewTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Particular</th>
+            <th>Qty</th>
+            <th>Rate</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="totals">
+        <div>Subtotal: <span id="Psubtotal">0</span></div>
+        <div>GST (5%): <span id="Pgst">0</span></div>
+        <div><strong>Net Amount: <span id="Pnetamt">0</span></strong></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Link to external JS file -->
+  <script src="script.js"></script>
+</body>
+</html>
